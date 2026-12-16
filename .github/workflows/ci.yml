@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: Configure sibling ULTRST-Armada Composer repositories & install
+        run: |
+          mkdir -p ../.deps
+          for repo in GutLV KrnlLV FrnlLV KloksLV FloksLV; do
+            if [ "$repo" != "${GITHUB_REPOSITORY##*/}" ]; then
+              git clone --depth 1 "https://github.com/dinilmusick/${repo}.git" "../.deps/${repo}"
+              composer config "repositories.${repo}" path "../.deps/${repo}"
+            fi
+          done
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+      - name: Run tests & syntax check
+        run: |
+          find src -name '*.php' -print0 | xargs -0 -n1 php -l
+          if [ -x vendor/bin/phpunit ] && [ -d tests ]; then
+            vendor/bin/phpunit
+          fi
