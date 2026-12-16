@@ -1,48 +1,28 @@
 {
-  "name": "ultrst-armada/flokslv",
-  "description": "FloksLV concrete reusable Laravel UI component library built on FrnlLV and KloksLV",
-  "type": "library",
-  "license": "MIT",
-  "autoload": {
-    "psr-4": {
-      "FloksLV\\": "src/"
-    }
-  },
-  "require": {
-    "php": ">=8.2",
-    "illuminate/support": "^11.0|^12.0",
-    "illuminate/view": "^11.0|^12.0",
-    "ultrst-armada/frnllv": "^0.1",
-    "ultrst-armada/klokslv": "^0.1"
-  },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/dinilmusick/GutLV"
+    "name": "ultrst-armada/flokslv",
+    "description": "ULTRST-Armada Floks UI and Canvas Runtime for Laravel",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ultrst-armada/gutlv": "dev-main",
+        "ultrst-armada/krnllv": "dev-main",
+        "ultrst-armada/frnllv": "dev-main",
+        "ultrst-armada/klokslv": "dev-main"
     },
-    {
-      "type": "vcs",
-      "url": "https://github.com/dinilmusick/KrnlLV"
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
     },
-    {
-      "type": "vcs",
-      "url": "https://github.com/dinilmusick/FrnlLV"
+    "autoload": {
+        "psr-4": {
+            "FloksLV\\": "src/"
+        }
     },
-    {
-      "type": "vcs",
-      "url": "https://github.com/dinilmusick/KloksLV"
-    }
-  ],
-  "extra": {
-    "branch-alias": {
-      "dev-main": "0.1.x-dev"
+    "autoload-dev": {
+        "psr-4": {
+            "FloksLV\\Tests\\": "tests/"
+        }
     },
-    "laravel": {
-      "providers": [
-        "FloksLV\\FloksLVServiceProvider"
-      ]
-    }
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
